@@ -61,14 +61,14 @@
 
 | Field | Value |
 | --- | --- |
-| **Cites** | specs/50.104 · specs/70.51 · specs/31.23 · arch/70-interface-surface/07 §The present, for a client that subscribes late |
+| **Cites** | specs/50.104 · specs/70.51 · specs/31.23 · specs/31.3 · arch/70-interface-surface/07 §The present, for a client that subscribes late · arch/45-events/01 §The nine fields |
 | **Level** | L3 |
 | **Method** | test |
 | **Not applicable in** | — |
 | **Label** | blocking |
 | **Precondition** | the run of `.04`, its document stopped; a document started with an answer to give, in place of a person, which has followed `ask`'s occurrences and joined `ask.pending`'s present, with no ask open |
 | **Action** | tell `ask`, over the operator's surface, to join the network `bench` |
-| **Expected** | the document is told of the ask `a1` by its occurrence, at sequence 1; it answers it with `ask.answer`, whose acknowledgement is done; it is told the ask is settled as accepted, at sequence 2; and the answer is in none of the Core's output, its state directory, the log store as `yoke log query` shows it, nor what the document said |
+| **Expected** | the document is told of the ask `a1` by its occurrence, at sequence 1, and says the line `ask` wrote for it, `a1 asks for the passphrase of bench`, read as the event's; it answers it with `ask.answer`, whose acknowledgement is done; it is told the ask is settled as accepted, at sequence 2, and says that occurrence's line, `a1, for bench, is accepted: answered`; and the answer is in none of the Core's output, its state directory, the log store as `yoke log query` shows it, nor what the document said |
 
 ## yoke-reference:desktop.06 — a document that attaches after the ask learns of it and answers it
 

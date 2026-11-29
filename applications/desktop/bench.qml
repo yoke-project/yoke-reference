@@ -8,7 +8,8 @@
 // occurrences, asks it `ask.pending` once it does, joins the two by the sequence each occurrence carries,
 // as it joins the streams, and shows each open ask with a field to answer it, which `ask.answer` carries
 // back. Nothing tells the document that the Plugin asked but the occurrence; nothing tells the Plugin who
-// answered but the command.
+// answered but the command. What the Plugin said of each occurrence for a person is the event's line, which
+// the document shows as it came.
 //
 // It is started beside the application, not by it, with the instance on the command line:
 //   qml -I <import path> bench.qml -- --instance <instance> [--channel desktop] [--answer <text>]
@@ -38,6 +39,8 @@ Window {
     property var asks: ({})
     property var heldAsks: []
     property var asksAt: undefined
+    // The line of the last of the unit's occurrences, as the unit wrote it.
+    property string said: ""
 
     function arg(name, otherwise) {
         const i = args.indexOf(name);
@@ -207,7 +210,13 @@ Window {
         occurrence: "ask."
         occurrencePrefix: true
         onSnapshot: bench.joinAsks()
-        onReceived: event => bench.heard(bench.json(event.detail))
+        onReceived: event => {
+            if (event.line) {
+                bench.said = event.line;
+                console.log("bench: said " + event.line);
+            }
+            bench.heard(bench.json(event.detail));
+        }
     }
 
     Column {
@@ -234,6 +243,12 @@ Window {
             color: "#9399b2"
             font.pixelSize: 12
             text: bench.snapshot ? "snapshot at " + new Date(bench.snapshot.at_ms).toLocaleTimeString() : "no snapshot yet"
+        }
+        Text {
+            visible: bench.said !== ""
+            color: "#9399b2"
+            font.pixelSize: 12
+            text: bench.asker + ": " + bench.said
         }
         Repeater {
             model: Object.keys(bench.asks)

@@ -84,6 +84,9 @@ fn pending(id: &str) -> Event {
         id: id.into(),
         r#type: "ask.pending".into(),
         payload: Vec::new(),
+        asker: "channel:desktop".into(),
+        deadline: std::time::UNIX_EPOCH,
+        chain: "0".repeat(32),
     })
 }
 
@@ -190,7 +193,10 @@ async fn a_join_is_accepted_and_the_ask_reported_with_its_sequence() {
     assert_eq!(d["network"], "bench");
     assert_eq!(d["secret"], true);
     assert_eq!(d["expires_ms"], NOW + WAIT);
-    assert_eq!(d["line"], "a1 asks for the passphrase of bench");
+    assert!(
+        d.get("line").is_none(),
+        "the line is the occurrence's, not the detail's"
+    );
 
     // The same network asked again while its ask is open is refused, and names the ask.
     handle(

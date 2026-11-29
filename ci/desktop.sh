@@ -205,8 +205,10 @@ check_the_document_answers_what_a_plugin_asks() {
   grep -qE 'bench: asked a1 for bench \(sequence 1\)' "$doc" || why+=" the document was not told of the ask;"
   grep -qE 'bench: a1 answer OUTCOME_DONE' "$doc" || why+=" its answer was not acknowledged done;"
   grep -qE 'bench: settled a1 accepted \(sequence 2\)' "$doc" || why+=" the ask was not settled as accepted;"
+  grep -qxE '.*bench: said a1 asks for the passphrase of bench' "$doc" || why+=" the ask's occurrence did not reach it with its line;"
+  grep -qxE '.*bench: said a1, for bench, is accepted: answered' "$doc" || why+=" the settlement's occurrence did not reach it with its line;"
   why+="$(unseen "$doc")"
-  [[ -z "$why" ]] || { echo "${why# }"; grep -E 'bench: (joined asks|asked|answering|a1|settled)' "$doc"; return 1; }
+  [[ -z "$why" ]] || { echo "${why# }"; grep -E 'bench: (joined asks|asked|answering|a1|settled|said)' "$doc"; return 1; }
 }
 
 # std: yoke-reference:desktop.06
