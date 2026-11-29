@@ -130,13 +130,19 @@ pub fn picture(snapshot: &pb::Snapshot) -> Vec<String> {
         .collect()
 }
 
-/// An event on one line: its sequence, what happened and to whom.
+/// An event on one line: its sequence, what happened and to whom, then the sentence its producer wrote for a
+/// person, where it wrote one.
 pub fn event_line(e: &pb::Event) -> String {
     let subject = e.subject.clone().unwrap_or_default();
-    format!(
+    let said = format!(
         "event #{} {} {} {}",
         e.seq, e.r#type, subject.kind, subject.identity
-    )
+    );
+    if e.line.is_empty() {
+        said
+    } else {
+        format!("{said}: {}", e.line)
+    }
 }
 
 /// What a refusal says: its code, and what it names.

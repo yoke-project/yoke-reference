@@ -141,6 +141,16 @@ fn a_picture_is_drawn_a_line_for_each_thing_the_channel_sees() {
         ..Default::default()
     };
     assert_eq!(event_line(&event), "event #7 unit.state.changed unit clock");
+    let occurrence = pb::Event {
+        seq: 8,
+        r#type: "unit.occurrence.reported".into(),
+        line: "marked at 2026-09-26T12:00:00Z".into(),
+        ..event
+    };
+    assert_eq!(
+        event_line(&occurrence),
+        "event #8 unit.occurrence.reported unit clock: marked at 2026-09-26T12:00:00Z"
+    );
 }
 
 // std: yoke-reference:the-rust-terminal.03

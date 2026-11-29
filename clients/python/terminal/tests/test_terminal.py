@@ -94,6 +94,16 @@ class TheTerminal(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(
             terminal.event_line(event), "event #7 unit.state.changed unit clock"
         )
+        occurrence = events_pb2.Event(
+            seq=8,
+            type="unit.occurrence.reported",
+            subject=event.subject,
+            line="marked at 2026-09-26T12:00:00Z",
+        )
+        self.assertEqual(
+            terminal.event_line(occurrence),
+            "event #8 unit.occurrence.reported unit clock: marked at 2026-09-26T12:00:00Z",
+        )
 
     # std: yoke-reference:the-python-terminal.03
     async def test_a_channel_nobody_serves_is_said_and_the_status_is_one(self):

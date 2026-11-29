@@ -106,8 +106,10 @@ def picture(snapshot):
 
 
 def event_line(e):
-    """An event on one line: its sequence, what happened and to whom."""
-    return f"event #{e.seq} {e.type} {e.subject.kind} {e.subject.identity}"
+    """An event on one line: its sequence, what happened and to whom, then the sentence its producer wrote
+    for a person, where it wrote one."""
+    said = f"event #{e.seq} {e.type} {e.subject.kind} {e.subject.identity}"
+    return f"{said}: {e.line}" if e.line else said
 
 
 def _refusal_line(failure):

@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # L3: the reference terminal clients in Rust and Python, built from the registries, attach to a channel of the
-# published Core, draw its picture, command and ask the Go clock beside them, and follow an event.
+# published Core, draw its picture, command and ask the Go clock beside them, and follow the mark's occurrence
+# with its line.
 # Prints one line per case, as checks/run.sh does, and exits non-zero if any failed.
 #
 # The Core and the program an operator uses are the published host archive of the newest release the
@@ -89,7 +90,7 @@ the_client_is_attached() {
   [[ "$said" == *"unit clock Running commands=[clock.mark] queries=[clock.now]"* ]] || why+=" it did not draw the clock with its command and its question;"
   grep -qE 'terminal: command clock:clock.mark OUTCOME_DONE marked at ' <<<"$said" || why+=" the command was not reported done;"
   grep -qE 'terminal: answer clock:clock.now [0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:]+Z' <<<"$said" || why+=" the question was not answered with a time;"
-  grep -qE '^event #[0-9]+ unit\.' <<<"$said" || why+=" no event was followed;"
+  grep -qE '^event #[0-9]+ unit\.occurrence\.reported unit clock: marked at [0-9]{4}-' <<<"$said" || why+=" the mark's occurrence was not followed with its line;"
   [[ -z "$why" ]] || { echo "${why# }"; echo "$said" | tail -12; return 1; }
 }
 
