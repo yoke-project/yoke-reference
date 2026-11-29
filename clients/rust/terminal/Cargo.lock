@@ -832,9 +832,9 @@ checksum = "589f6da84c646204747d1270a2a5661ea66ed1cced2631d546fdfb155959f9ec"
 
 [[package]]
 name = "yoke-proto"
-version = "0.4.0"
+version = "0.8.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0b60fb6a1d6e8c9ff4c72e962f92f65295159c3a3ba4092a8dc8ae0c248d4be1"
+checksum = "a0ffcd292b3a164167192fcd1cc32fe4079d47d9ad3da9489630afe9c470372d"
 dependencies = [
  "prost",
  "prost-types",
@@ -844,9 +844,9 @@ dependencies = [
 
 [[package]]
 name = "yoke-sdk"
-version = "0.5.0"
+version = "0.11.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0dbc164877f4c169ae9a1157061252682ada6ef319524240c20d6332a465f66f"
+checksum = "17b04921cd56a8cb66847b368c28767645d2d46ac9999b8b967b1ee360a336e1"
 dependencies = [
  "hyper-util",
  "prost",
