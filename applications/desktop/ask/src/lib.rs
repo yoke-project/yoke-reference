@@ -212,7 +212,7 @@ async fn join(u: &impl Acts, asks: &mut Asks, c: &Command, now_ms: u64) -> Resul
     let line = format!("{id} asks for the passphrase of {network}");
     let detail = json!({
         "sequence": asks.sequence, "id": id, "network": network, "prompt": prompt,
-        "secret": true, "expires_ms": ask.expires_ms, "line": line,
+        "secret": true, "expires_ms": ask.expires_ms,
     });
     asks.open.insert(id.clone(), ask);
     u.ack(c, Outcome::Accepted, &line).await?;
@@ -282,7 +282,7 @@ async fn settle(
     asks.sequence += 1;
     let line = format!("{id}, for {}, is {outcome}: {why}", ask.network);
     let detail = json!({
-        "sequence": asks.sequence, "id": id, "network": ask.network, "outcome": outcome, "line": line,
+        "sequence": asks.sequence, "id": id, "network": ask.network, "outcome": outcome,
     });
     u.report(
         "ask.settled",

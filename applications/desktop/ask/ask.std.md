@@ -29,7 +29,7 @@
 | **Label** | blocking |
 | **Precondition** | no ask open, acting on a Session that records what it is given |
 | **Action** | command `ask.join` for the network `bench`; then the same again |
-| **Expected** | the first is acknowledged accepted, and `ask.needed` reported with the Plugin's own severity, its line in the detail too, the detail naming the ask `a1`, the network, that the answer is a secret, when the ask runs out and the sequence 1; the second fails, naming `a1` as already asking |
+| **Expected** | the first is acknowledged accepted, and `ask.needed` reported with the Plugin's own severity, its line as the occurrence's and not in the detail, the detail naming the ask `a1`, the network, that the answer is a secret, when the ask runs out and the sequence 1; the second fails, naming `a1` as already asking |
 
 ## yoke-reference:ask.03 — an interface that comes late is told the open asks and their sequence
 

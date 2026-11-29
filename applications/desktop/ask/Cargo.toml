@@ -9,6 +9,6 @@ license = "Apache-2.0"
 publish = false
 
 [dependencies]
-yoke-sdk = "=0.8.0"
+yoke-sdk = "=0.11.0"
 serde_json = "1"
 tokio = { version = "1", features = ["rt-multi-thread", "macros", "signal", "time"] }
